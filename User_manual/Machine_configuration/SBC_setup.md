@@ -2,7 +2,7 @@
 title: Single Board Computer (SBC) setup for Duet 3
 description: Duet 3 mainboards can be connected to a Raspberry Pi 3B+, 4 or 5 that allows the Raspberry Pi to provide Networking, UI and other functionality to the Duet 3. This page will outline how to get setup initially, and what to do if there are issues. 
 published: true
-date: 2026-11-17T17:25:02.291Z
+date: 2026-11-30T10:46:59.926Z
 tags: 
 editor: markdown
 dateCreated: 2021-11-30T22:13:44.507Z
@@ -581,6 +581,18 @@ To resolve this problem, the easiest solution is to send `M997` over the web int
 
 In case this method does not resolve this problem, open a terminal and run `journalctl -u duetcontrolserver -f`.
 This will show you the log including new messages being written. If you see any kind of exception there, please file a new issue on [GitHub](https://github.com/Duet3D/DuetSoftwareFramework) and share the console output plus the output of `M122`.
+
+## Boot splash screen shows the Raspberry Pi logo
+
+A Raspberry Pi OS update may replace the Duet3D boot splash screen of the DuetPi image with the stock Raspberry Pi one. This is only cosmetic. To restore the Duet3D splash screen and keep future updates from replacing it again, run the following commands on the SBC:
+
+```
+sudo dpkg-divert --local --rename --divert /usr/share/plymouth/pix-splash.png.distrib --add /usr/share/plymouth/themes/pix/splash.png
+sudo cp /usr/share/plymouth/themes/duet3d/splash.png /usr/share/plymouth/themes/pix/splash.png
+sudo plymouth-set-default-theme -R pix
+```
+
+The last command rebuilds the initramfs, which may take a minute. The Duet3D splash screen is shown again from the next boot. DuetPi images built after November 2026 already include this change.
 
 ## Increasing log level
 
