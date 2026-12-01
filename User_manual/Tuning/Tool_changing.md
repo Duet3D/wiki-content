@@ -2,7 +2,7 @@
 title: Multiple tools and Tool change macros
 description: 
 published: true
-date: 2025-06-04T14:39:42.704Z
+date: 2026-12-01T14:22:36.209Z
 tags: 
 editor: markdown
 dateCreated: 2021-12-03T16:26:56.963Z
@@ -42,7 +42,7 @@ If Tn is used to select tool n but that tool is already active, the command does
 * When a tool change is requested, RRF will run the tool change macros tfree#.g, tpre#.g and tpost#.g, where # is the appropriate tool number. If a tool-number-specific file is not found, RRF tries to run tfree.g, tpre.g or tpost.g (without a tool number), regardless of the tool number.
 * Prior to RRF 3.3, when changing tools, tool change macro files are not run unless all axes have been homed. In RRF 3.3 and later, tool change macro files are run **regardless of whether axes have been homed or not**. You can use [meta GCode](/User_manual/Reference/Gcode_meta_commands) to choose which commands are executed if axes have been homed/not homed.
 * G28 **should not be used** to home axes in tool change macros. If you do need to home axes, it is best to put the homing commands directly in the tool change macro.
-* Meta Gcode command 'abort' **should not be used** in tool change macros, or any macro called from tool change macros, as it will leave the tool change process in an unknown state, as it exits all currently-running macros without running any more commands.
+* In RRF 3.7.1 and later, meta Gcode command 'abort' in a tool change macro, or in any macro called from one, ends the tool change: the remaining tool change macros are not run and the tools stay where the change had got to. After an abort in tfree#.g the old tool is still selected, after an abort in tpre#.g no tool is selected, and after an abort in tpost#.g the new tool is selected. The tool change is not marked as failed, so there is no way yet to react to it afterwards. In earlier versions 'abort' **should not be used** in tool change macros, as it leaves the tool change process in an unknown state.
 
 Example of using conditional Gcode in a tool change macro (this would usually go in **tpre#.g**):
 ```
