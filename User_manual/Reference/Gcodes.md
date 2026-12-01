@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-11-27T12:41:33.327Z
+date: 2026-12-01T22:18:49.934Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -6102,7 +6102,7 @@ When the file is complete, the reply is `Done saving file.` in Marlin emulation 
 
 A hex number without curly brackets (`C0x9abcdef0`) is not supported. RepRapFirmware reads it as zero, so the file is not checked.
 
-RRF 3.6.5 and 3.7.1 and later: if the host closes the USB port during an upload, the upload is aborted and the partial file is deleted. In earlier versions the commands of the next connection were written to the file.
+RRF 3.6.5 and 3.7.1 and later: if the host closes the USB port during an upload, the upload is aborted and the partial file is deleted. In earlier versions the commands of the next connection were written to the file. Duet 2 WiFi/Ethernet and Duet 2 Maestro do not detect the closed port, so there an upload must still be completed or the board reset.
 
 In SBC mode M559 can be sent to USB or another serial port of the main board. Sent via DSF it is supported only on code stream connections of DSF 3.7.1 and later, where it works as described here except that an existing file is kept if the CRC-32 does not match. In all other cases DSF rejects it, because the file content cannot follow the command.
 
