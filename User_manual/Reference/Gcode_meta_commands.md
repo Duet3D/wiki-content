@@ -2,7 +2,7 @@
 title: GCode meta commands
 description: RepRapFirmware 3.01 introduced the concept of basic programming constructs (conditionals, loops and parameters) to GCode. This combined with the rich object model in RRF3 provides a powerful new layer of control customisation.
 published: true
-date: 2026-10-28T17:33:56.592Z
+date: 2026-12-04T15:44:36.700Z
 tags: 
 editor: markdown
 dateCreated: 2021-12-03T20:03:05.882Z
@@ -263,6 +263,17 @@ Sub-expressions may be enclosed in { } or in ( ). However, standard CNC GCode us
 The available types of expressions and variables are: **bool**, **int**, **float**, **string**, **DateTime**, **object** and **array**. The only operations available on values of type **object** are comparison with **null** and taking a member. The only operations available on values of type **array** are taking the length (unary prefix operator #), indexing (operator [ ] ) and, in RRF 3.7.0 and later, concatenation (operator ^).
 
 RepRapFirmware uses some additional types internally such as **driverId**, **ipAddress** and **macAddress**.
+
+There are restrictions on the types of expressions that may be held by variables:
+
+* The value of a variable may be of any type except for **object**. Values of type **object** only exist within the object model.
+* If the value of a variable has type **array** then this rule applies recursively to each element.
+
+For example, the following are not allowed:
+
+* `var myAxis = move.axes[1]` is forbidden if `move.axes[1]` exists because it has type **object**.
+* `var axes = move.axes` is forbidden because the elements of `move.axes` have type **object**.
+* `var offsets = move.axes[1].workplaceOffsets` is allowed because `move.axes[1].workplaceOffsets` is an array of **float** which is a primitive type.
 
 ## Implicit type conversions
 
