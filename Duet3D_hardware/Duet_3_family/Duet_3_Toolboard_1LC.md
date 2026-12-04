@@ -2,7 +2,7 @@
 title: Duet 3 Toolboard 1LC
 description: The Duet 3 Toolboard decentralises the control of all functions of a direct extruder. This demonstrates how the CAN bus supported by Duet 3 can be used to reduce wiring and provide easy tool swaps.
 published: true
-date: 2026-10-22T11:48:45.610Z
+date: 2026-12-04T14:34:39.503Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-14T14:01:58.889Z
@@ -179,7 +179,7 @@ Duet 3 Toolboard 1LC provides the following connectors:
 | 1 x 3-pin footprint | N/A || IO_3 | (v1.1 board) Footprint to mount an Omron D2FD-1L30-1T ultra subminiture switch or similar.<br> In v1.2 and v1.3 the footprints for an ITR20001/T or TCRT1000/1010 reflective optical sensor are also added. <br> Example use case is a tool docking confirmation switch. |
 | 4-pin JST PH ||| DRIVER_0 | Stepper motor connection |
 | 1 x 6-pin JST ZH ||| SWD | This is for firmware debugging and also provides a backup mechanism to program firmware. |
-| 2-pin JST PH | Screw terminal || TEMP_0 | Thermistor or PT1000 input.<br>TEMP_0 uses a 16-bit ADC for high resolution reading of PT1000 sensors. |
+| 2-pin JST PH | Screw terminal || TEMP_0 | Thermistor or PT1000 input.<br>TEMP_0 uses a 12-bit, delta-sigma ADC.|
 | 2-pin JST PH | 2-pin JST ZH | Screw terminal | TEMP_1 | Thermistor or PT1000 input |
 | 1 x Screw terminal ||| OUT_0 | High current output intended for extruder heater, maximum current 5A, this is VIN voltage only.<br>There is no flyback diode on this output, so if you connect a high-current inductive load, you must use an external flyback diode. |
 | 4-pin JST PH | Screw terminal || OUT_1 | 4-wire fan output (also accepts a 2- or 3-wire fan) intended for use as the print cooling fan.<br>2A total max current for OUT1 and OUT2 when VIN selected (v1.1 board), 0.8A total max current for OUT1 and OUT2 on 12V.<br>This output is protected by a flyback diode.<br>**Note** On v1.0 boards and earlier, VOUT on OUT_1 and OUT_2 is set to 12V. On v1.1 boards, voltage is selectable between 12V and VIN, using VOUT for OUT_1, OUT_2 pins.<br>**Note** When using a 4-wire fan, the tacho reading is valid at all PWM settings. |
