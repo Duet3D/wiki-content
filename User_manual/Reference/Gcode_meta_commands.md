@@ -2,7 +2,7 @@
 title: GCode meta commands
 description: RepRapFirmware 3.01 introduced the concept of basic programming constructs (conditionals, loops and parameters) to GCode. This combined with the rich object model in RRF3 provides a powerful new layer of control customisation.
 published: true
-date: 2026-12-04T15:48:33.075Z
+date: 2026-12-04T15:50:12.097Z
 tags: 
 editor: markdown
 dateCreated: 2021-12-03T20:03:05.882Z
@@ -186,7 +186,7 @@ while <boolean-expression>
 
 `var <new-variable-name> = <expression>`
 
-This creates a new variable called *var.\<new-variable-name>* and initializes it to *\<expression>*. The name must not already be in use. The scope of a local name is the remainder of the block in which it is declared. There are restrictions on the type of *\<expression>*, see [here](/Reference/Gcode_meta_commands#types).
+This creates a new variable called *var.\<new-variable-name>* and initializes it to *\<expression>*. The name must not already be in use. The scope of a local name is the remainder of the block in which it is declared. There are restrictions on the type of *\<expression>*, see [here](/User_manual/Reference/Gcode_meta_commands#types).
 
 Blocks are determined by indentation, so a variable declared on a line that is indented further than the preceding line ceases to exist as soon as the indentation is reduced again. In this example var.bbb no longer exists by the time the echo command runs, so the echo command fails:
 
@@ -200,7 +200,7 @@ echo var.aaa, var.bbb
 
 `global <new-variable-name> = <expression>`
 
-This creates a new variable called *global.\<new-variable-name>* and initializes it to *\<expression>*. The name must not already be in use.  There are restrictions on the type of *\<expression>*, see [here](/Reference/Gcode_meta_commands#types).
+This creates a new variable called *global.\<new-variable-name>* and initializes it to *\<expression>*. The name must not already be in use.  There are restrictions on the type of *\<expression>*, see [here](/User_manual/Reference/Gcode_meta_commands#types).
 
 Example:
 
@@ -211,7 +211,7 @@ Example:
 `set var.<existing-local-variable-name> = <expression>`
 `set global.<existing-global-variable-name> = <expression>`
 
-This re-assigns an existing variable (which must be of the form *var.name* or *global.name*) to have the value *expression*. There are restrictions on the type of *\<expression>*, see [here](/Reference/Gcode_meta_commands#types).
+This re-assigns an existing variable (which must be of the form *var.name* or *global.name*) to have the value *expression*. There are restrictions on the type of *\<expression>*, see [here](/User_manual/Reference/Gcode_meta_commands#types).
 
 Example:
 
