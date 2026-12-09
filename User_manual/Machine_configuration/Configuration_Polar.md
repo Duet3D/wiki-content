@@ -2,7 +2,7 @@
 title: Configuring RepRapFirmware for a Polar printer
 description: This page describes how to set up the configuration files for Polar printers.
 published: true
-date: 2022-01-26T12:44:46.804Z
+date: 2026-12-09T12:47:49.445Z
 tags: 
 editor: markdown
 dateCreated: 2022-01-26T12:44:43.105Z
@@ -78,18 +78,18 @@ If your endstop switches produce active low outputs instead of active high, inve
 
 # Homing files
 
-You must provide homing files homeradius.g, homebed.g, homez.g and homeall.g.
+You must provide homing files homex.g, homey.g, homez.g and homeall.g.
 
-**homeradius.g** should use a G1 H1 Xnnn command to move towards the radius at which the homing switch triggers. Then back off a little and repeat at slower speed.
+**homex.g** should use a G1 H1 Xnnn command to move towards the radius at which the homing switch triggers. Then back off a little and repeat at slower speed.
 
-**homebed.g** should move the turntable in an appropriate direction until the homing switch is triggered. If there is no homing switch for the turntable, then set the radius motor to a known position using a G1 H2 X command and then use G92 to define the X and Y positions. Note that if you want to support power down and resume functionality, you must provide a turntable homing switch so that the bed position can be restored.
+**homey.g** should move the turntable in an appropriate direction until the homing switch is triggered. If there is no homing switch for the turntable, then set the radius motor to a known position using a G1 H2 X command and then use G92 to define the X and Y positions. Note that if you want to support power down and resume functionality, you must provide a turntable homing switch so that the bed position can be restored.
 
 **homez.g** is as for other types of printer, and **homeall.g** combines all the homing moves serially and/or concurrently as appropriate.
 
 Here are some sample homing files. These assume that the radius homes to low radius, there is no turntable homing switch, and Z homing is done using a Z probe.
 
 ```
-; File homeradius.g
+; File homex.g
 G91 ; relative movement
 G1 H2 Z4 F100 ; ensure head is clear of the bed
 G1 H1 X-200 F3000 ; move radius towards minimum until the endstop switch is triggered
@@ -99,7 +99,7 @@ G1 H2 Z-4 F100 ; restore original Z position
 ```
 
 ```
-; File homebed.g
+; File homey.g
 G91 ; relative movement
 G1 H2 Z4 F100 ; ensure head is clear of the bed
 G90 ; absolute movement
