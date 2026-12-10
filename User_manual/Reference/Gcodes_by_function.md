@@ -2,7 +2,7 @@
 title: GCodes by function
 description: 
 published: true
-date: 2026-11-23T15:01:53.478Z
+date: 2026-12-10T15:09:06.889Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-06T15:58:12.677Z
@@ -103,6 +103,8 @@ dateCreated: 2021-07-06T15:58:12.677Z
 [M575](/User_manual/Reference/Gcodes/M575): Set serial comms parameters
 
 [M576](/User_manual/Reference/Gcodes/M576): Set SPI comms parameters
+
+[M576.2](/User_manual/Reference/Gcodes/M576_2): Set commands to run when the SBC connection is lost
 
 ## Debug
 
