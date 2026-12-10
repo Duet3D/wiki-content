@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-04T09:12:18.400Z
+date: 2026-12-10T15:08:44.228Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -7096,6 +7096,30 @@ This switches the USB channel that the command is received on to the SBC protoco
 * The command always switches to USB, and must be received on a USB channel. 
 * RRF reports an "Unsupported protocol version" error if the SBC is already connected or if the P parameter is missing.
 * This is not a user command. It is sent automatically by DSF.
+
+## M576.2: Set commands to run when the SBC connection is lost
+
+*Supported in RRF 3.7.2 and later in SBC mode.*
+This sets the G-code commands that RRF runs when the connection to the SBC is lost. Macro files are not available while the SBC is disconnected, so the commands are held in RRF.
+
+### Parameters
+
+* **P"command string"** G-code commands to run when the SBC connection is lost. An empty string removes them.
+
+### Examples
+<br>
+<pre class="cblock">
+M950 P1 C"out7"       ; port switching an IR lamp via M42
+M576.2 P"M42 P1 S0"   ; turn the lamp off when the SBC connection is lost
+</pre>
+
+### Notes
+
+* When the connection is lost, RRF aborts the current job and all macros and turns off all heaters. GPIO ports and other outputs keep their state unless the command string changes them.
+* The command string may hold several commands. Only commands that RRF can execute without the SBC work, so it cannot run macro files.
+* Stopping or restarting DuetControlServer, for example during a software update, counts as a lost connection too.
+* The command string is not saved. Put M576.2 in config.g.
+* M576.2 without parameters reports the current command string.
 
 ## M577: Wait until endstop is triggered
 
