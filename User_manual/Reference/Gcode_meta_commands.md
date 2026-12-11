@@ -2,7 +2,7 @@
 title: GCode meta commands
 description: RepRapFirmware 3.01 introduced the concept of basic programming constructs (conditionals, loops and parameters) to GCode. This combined with the rich object model in RRF3 provides a powerful new layer of control customisation.
 published: true
-date: 2026-12-09T11:34:48.204Z
+date: 2026-12-11T17:33:19.778Z
 tags: 
 editor: markdown
 dateCreated: 2021-12-03T20:03:05.882Z
@@ -20,7 +20,7 @@ RepRapFirmware 3.01 and later provide GCode programming constructs to allow cond
 
 `abort <opt-expression>`
 
-This causes all nested macros and the current print file (if any) to be terminated. The expression (if present) is converted to a string, which is included in the message presented to the user and written to the log file.
+This terminates all nested macros of the input channel that executes it. The print file is terminated too if that channel is the one printing it, i.e. when `abort` is executed in the job file or in a macro called from it. Executed from another channel (the console, DWC, a trigger or daemon.g), `abort` leaves a running print alone. Use [M25.1](/User_manual/Reference/Gcodes/M25_1) `S1` to stop motion and cancel the print from any channel. The expression (if present) is converted to a string, which is included in the message presented to the user and written to the log file.
 
 ## Echo command
 
