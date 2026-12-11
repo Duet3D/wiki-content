@@ -2,7 +2,7 @@
 title: Macros
 description: A work in progress page for useful gcode macros.
 published: true
-date: 2026-11-11T09:24:33.787Z
+date: 2026-12-11T17:33:28.393Z
 tags: 
 editor: markdown
 dateCreated: 2021-12-03T14:50:28.135Z
@@ -166,6 +166,12 @@ See [Selecting a tool](/User_manual/Reference/Gcodes/T) and [Multiple tools and 
 * **stop.g** is optional, but if present is run when a print finishes normally with an M0 command at the end of the print job. (from RRF 3.5b1, When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command)
 * **sleep.g** If [M1](/User_manual/Reference/Gcodes/M1)) is issued the firmware finishes any moves left in its buffer, then shuts down, the macro file sleep.g is run before all heaters and drives are turned off.
 * **filament-change.g** is run if a [M600](/User_manual/Reference/Gcodes/M600) command is encountered when printing from SD card. if that file is not found then **pause.g** is run instead.
+
+In RRF 3.7.2 and later, if **pause.g** is aborted (by the `abort` command or by an error that ends the macro), the result depends on what started the pause. When the pause was commanded by the job file (`M226`, `M600`, `M601` or `M25` in the file), the print is cancelled. When it was requested from another channel (`M25` from the console or DWC, a trigger or an event), the print stays paused and can be resumed with `M24`.
+
+If **resume.g** is aborted, the print goes back to paused and `M24` can be sent again.
+
+To cancel the print from within **pause.g** or **resume.g**, use [M25.1](/User_manual/Reference/Gcodes/M25_1) `S1`.
 
 The Duet can be [configured to detect a power failure](/User_manual/Tuning/Resume) and store the current state once the power returns if a user wants to resume the print **resurrect-prologue.g** is run that would contain user commands to home the printer etc before resuming.
 
