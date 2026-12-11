@@ -2,7 +2,7 @@
 title: Multiple motion systems
 description: This page documents the support for multiple motion systems provided in RepRapFirmware 3.5 on Duet 3 boards.
 published: true
-date: 2026-11-11T09:24:23.182Z
+date: 2026-12-11T17:33:34.852Z
 tags: 
 editor: markdown
 dateCreated: 2022-03-22T10:08:15.620Z
@@ -81,6 +81,8 @@ The M606 command must be used in the job file if you want the second input strea
 There is usually a need to synchronise the motion systems at particular points in the file. For example, there may be blocks of motion commands for each motion system that can execute concurrently because each motion system operates within its own defined area, such that collisions will not occur. Subsequently it may be necessary to change these defined areas so that parts of the job that were not not accessible using the previous areas can be accessed. Or, where the motion systems share a common Z axis, it may be necessary for them to both complete the current layer of a 3D print before Z can be moved ready for the next layer.
 
 The commands streams can be synchronised using a [M598](/User_manual/Reference/Gcodes/M598) command. Each GCode processor that reaches the M598 command will pause until all other processors have caught up.
+
+In RRF 3.7.2 and later, `M226`, `M600`, `M601` and `M25` in a job file with forked input streams act as a synchronisation point like `M598`: both streams stop at the command and both motion systems are paused. A stream waits for its own queued moves at the `M596` that hands over to the other motion system. A new job always starts with motion system 0 selected.
 
 ## How the queue works
 
