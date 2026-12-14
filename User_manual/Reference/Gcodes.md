@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-10T15:08:44.228Z
+date: 2026-12-14T19:38:34.241Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -97,6 +97,8 @@ Comments and white space will be ignored by RepRapFirmware when executing the GC
 ## Fields
 
 A RepRap GCode is a list of fields that are separated by white spaces or line breaks. A field can be interpreted as a command, parameter, or for any other special purpose. It consists of one letter directly followed by a number, or can be only a stand-alone letter (Flag). The letter gives information about the meaning of the field (see the list below in this section). Numbers can be *integers* (128) or *fractional* numbers (12.42), depending on context. For example, an X coordinate can take integers (**X175**) or fractionals (**X17.62**), but selecting extruder number 2.76 would make no sense. In this description, the numbers in the fields are represented by **nnn** as a placeholder.
+
+In RRF 3.7.2 and later a number that is out of range causes an error, for example `G1 X1e40` or `G4 P99999999999`, and the command is not executed. If the command is a move in a job file, the job is aborted. This also applies to the command number itself and to an expression that evaluates to infinity or NaN. Earlier versions replaced such a value by infinity or by the largest integer and executed the command. A command number may have one decimal place, e.g. `G38.2` or `M569.1`; further digits must be zeros, so `G0.001` is reported as a bad command.
 
 In RepRapFirmware 3.01 and later, instead of a number you may use an expression enclosed in braces, for example {2+2}. See [GCode Meta Commands](/User_manual/Reference/Gcode_meta_commands){target=_blank} for details of the supported expression types.
 
@@ -352,7 +354,7 @@ See 'G1: Controlled linear move' for usage.
 * **Ynnn** The position to move to on the Y axis
 * **Znnn** The position to move to on the Z axis
 * **Ennn** The amount to extrude between the starting point and ending point ^1^
-* **Fnnn** The feedrate per minute of the move between the starting point and ending point (if supplied)
+* **Fnnn** The feedrate per minute of the move between the starting point and ending point (if supplied). It must be greater than zero; in RRF 3.7.2 and later any other value is rejected with an error
 * **Hnnn** Move type
 * **Snnn**
   * In **RRF 3.5 and later**, the S parameter is used to set laser power, when switched into Laser mode (see [M452](/User_manual/Reference/Gcodes/M452){target=_blank}), and is otherwise ignored; its use for defining move type is not supported, use 'H' parameter instead. 
@@ -9931,7 +9933,7 @@ M999
 
 ### Parameters
 
-* **nnn**: Tool number to select. A negative number deselects all tools.
+* **nnn**: Tool number to select. A negative number deselects all tools. The number must be an integer; in RRF 3.7.2 and later a command such as T0.5 is reported as not supported
 * **R1**: Select the tool that was active when the print was last paused (RRF 1.20 and later). R0 to R5 select the tool saved in that restore point (see [G60](/User_manual/Reference/Gcodes/G60)).
 * **Pnnn**: Bitmap of all the macros to be run (RRF 1.19 or later)
 * **Tnn**: (RRF 3.4 and later) Alternative way to specify the tool number, which allows use of an expression to calculate the tool number
