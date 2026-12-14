@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-14T19:38:34.241Z
+date: 2026-12-14T19:40:02.873Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -91,6 +91,8 @@ In CNC mode only ([M453](/User_manual/Reference/Gcodes/M453){target=_blank}), co
 <pre class="cblock">
 G28 (here come the axes to be homed) X Y
 </pre>
+
+Parentheses are not comments in any other machine mode. In SBC mode, DSF 3.7.2 and later reject a command that contains a comment in parentheses with an error unless the machine is in CNC mode. Earlier DSF versions treated parentheses as a comment in every machine mode.
 
 Comments and white space will be ignored by RepRapFirmware when executing the GCode.
 
