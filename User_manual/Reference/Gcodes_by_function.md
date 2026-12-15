@@ -2,7 +2,7 @@
 title: GCodes by function
 description: 
 published: true
-date: 2026-12-10T15:09:06.889Z
+date: 2026-12-15T19:29:16.914Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-06T15:58:12.677Z
@@ -253,6 +253,8 @@ dateCreated: 2021-07-06T15:58:12.677Z
 [M105](/User_manual/Reference/Gcodes/M105): Get Extruder Temperature
 
 [M106](/User_manual/Reference/Gcodes/M106): Fan On
+
+[M106.1](/User_manual/Reference/Gcodes/M106_1): Monitor fan tacho
 
 [M107](/User_manual/Reference/Gcodes/M107): Fan Off
 
