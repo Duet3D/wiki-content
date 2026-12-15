@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-14T19:40:02.873Z
+date: 2026-12-15T19:28:57.305Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -2635,6 +2635,34 @@ The first example turns on the default cooling fan at half speed. The second exa
 * The **B** parameter sets the time for which the fan will be operated at full PWM when started from cold, to allow low fan speeds to be used. A value of 0.1 seconds is usually sufficient.
 * The **L** parameter defines the minimum PWM value that is usable with this fan. If a lower value is commanded that is not zero, it will be rounded up to this value.
 * The **X** parameter defines the maximum PWM value that is usable with this fan. The requested PWM value (**S** parameter) is scaled to be between 0 and **X** parameter value, and rounded up to the minimum if defined (**L** parameter). For example, if **X128** is set, **S255** will set PWM to 128; **S128** will set PWM to 64.
+
+## M106.1: Monitor fan tacho
+
+*Supported in RRF 3.7.2 and later.*
+This sets the range that the tacho reading of a fan must stay in while the fan is running. When the reading leaves the range, a tacho-error [event](/User_manual/RepRapFirmware/Events) is raised.
+
+### Parameters
+
+* **Pnnn** Fan number. Relates to the fan number created by M950.
+* **Rnnn** or **Rnnn:nnn** Minimum RPM, or minimum and maximum RPM. A single value or a maximum of 0 means that there is no upper limit. R0:0 disables monitoring, which is the default.
+* **Bnnn** Spin-up time in seconds. The reading is not checked for this time after the fan has been turned on. Default is B3.
+
+### Examples
+<br>
+<pre class="cblock">
+M950 F0 C"!out4+out4.tach" Q25000   ; 4-wire hot end fan with tacho
+M106 P0 H1 T45                      ; run it when sensor 1 is at or above 45C
+M106.1 P0 R1000:6000 B5             ; expect 1000 to 6000 RPM once it has run for 5 seconds
+</pre>
+
+### Notes
+
+* The fan needs a tacho input, see M950. The reading is only checked while the fan is on.
+* The same range applies at every fan speed. The tacho signal of a 2-wire or 3-wire fan under PWM control is not reliable at part speed.
+* The event is raised once each time the reading leaves the range.
+* If the fan is thermostatic (M106 H), the heaters controlled by the sensors it monitors are switched off before the event is raised, also when a tacho-error.g file exists. That file can turn them on again, e.g. with M568.
+* Without a tacho-error.g file a running job is paused if heaters were switched off, otherwise the error is only reported.
+* M106.1 with only the P parameter reports the current settings. They are not saved, so put M106.1 in config.g.
 
 ## M107: Fan Off
 
