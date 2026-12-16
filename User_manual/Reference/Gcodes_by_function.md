@@ -2,7 +2,7 @@
 title: GCodes by function
 description: 
 published: true
-date: 2026-12-15T19:29:16.914Z
+date: 2026-12-16T23:27:41.190Z
 tags: 
 editor: markdown
 dateCreated: 2021-07-06T15:58:12.677Z
@@ -454,7 +454,7 @@ dateCreated: 2021-07-06T15:58:12.677Z
 
 [M593](/User_manual/Reference/Gcodes/M593): Configure Input Shaping
 
-[M594](/User_manual/Reference/Gcodes/M594): Enter/Leave Height Following mode
+[M594](/User_manual/Reference/Gcodes/M594): Enter/Leave Height Following mode (RRF 3.7.1 and earlier)
 
 [M675](/User_manual/Reference/Gcodes/M675): Find center of cavity
 
@@ -466,7 +466,7 @@ dateCreated: 2021-07-06T15:58:12.677Z
 
 [M917](/User_manual/Reference/Gcodes/M917): Set motor standstill current reduction
 
-[M951](/User_manual/Reference/Gcodes/M951): Set height following mode parameters
+[M951](/User_manual/Reference/Gcodes/M951): Set height following mode parameters (RRF 3.7.1 and earlier)
 
 ## Extrusion
 
