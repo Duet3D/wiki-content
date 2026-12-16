@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-16T17:11:06.693Z
+date: 2026-12-16T21:46:48.187Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -2639,7 +2639,7 @@ The first example turns on the default cooling fan at half speed. The second exa
 ## M106.1: Monitor fan tacho
 
 *Supported in RRF 3.7.2 and later.*
-This sets the range that the tacho reading of a fan must stay in while the fan is running. When the reading leaves the range, a tacho-error [event](/User_manual/RepRapFirmware/Events) is raised.
+This sets the range that the tacho reading of a fan must stay in while the fan is running. When the reading stays outside the range for one second, a tacho-error [event](/User_manual/RepRapFirmware/Events) is raised.
 
 ### Parameters
 
