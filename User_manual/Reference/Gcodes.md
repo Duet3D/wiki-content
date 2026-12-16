@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-15T19:28:57.305Z
+date: 2026-12-16T17:11:06.693Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -7444,7 +7444,7 @@ M582 T3 S1 ; set trigger #3 pending unconditionally
 * **Ennn** Driver number(s) for E motor(s)
 * **Unnn, Vnnn, Wnnn, Annn, ...** Additional axes and driver number(s). Available axis names are UVWABCDabcdef, additionally ghijklmnopqrstuvwxyz on Duet 3 MB6HC and MB6XD only.
 * **Rn** (optional) 0 = axes created in this command are linear, 1 = axes created are rotational. If not present, RRF assumes UVW are linear and ABCD are rotational.
-* **Sn** (optional) 0 = axes created in this command are treated as linear in feedrate calculations, 1 = axes created are treated as rotational in feedrate calculations. See section 2.1.2.5 of the NIST GCode standard for how the feedrate is interpreted. Default is S0 for linear axes and S1 for rotational axes (see the R parameter).
+* **Sn** (optional) 0 = axes created in this command are treated as linear in feedrate calculations and measurement units of these axes are converted between inches and mm if G20 is in effect; 1 = axes created are treated as rotational in feedrate calculations and measurement units of these axes are not affected by G20. See section 2.1.2.5 of the NIST GCode standard for how the feedrate is interpreted. Default is S0 for linear axes and S1 for rotational axes (see the R parameter).
 * **Pnnn** Number of visible axes, defaults to the total number of axes configured, excluding extruder drives.
 
 ##### Notes (3.5.x and later)
