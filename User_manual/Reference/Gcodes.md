@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-16T21:46:48.187Z
+date: 2026-12-16T23:27:24.432Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -2116,7 +2116,7 @@ Used to switch between printing mode and simulation mode. Simulation mode allows
 <br>
 <pre class="cblock">
 M37 P"MyModel.g" ; run file MyModel.g in simulation mode and update the simulated time stored in the file
-M37 S2           ; set the simulation mode to debug
+M37 S1           ; set the simulation mode to debug
 </pre>
 
 ### Notes
@@ -4408,7 +4408,7 @@ M308 is supported in RepRapFirmware 3. If running RRF2.x or earlier, use M305.
 
 * **Sn** Sensor number
 * **P"pin_name"** The name of the control board pin that this sensor uses. For thermistors it is the thermistor input pin name, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. For sensors connected to the SPI bus it is the name of the output pin used as the chip select.
-* **Y"sensor_type"** The sensor and interface type. See tabs below. (Also "current-loop")
+* **Y"sensor_type"** The sensor and interface type. See tabs below. (Also "current-loop" in RRF 3.7.0 and in RRF 3.6.4 and earlier)
 * **A"name"** Sensor name (optional), displayed in the web interface
 * **Uu, Vv** (RRF 3.5 and later, optional, default zero) Temperature reading offset and slope adjustment parameters. The temperature in °C read from the sensor is adjusted as follows: `adjustedReading = (rawReading * (1.0 + v)) + u`
 
@@ -4585,6 +4585,8 @@ M308 S13 Y"drivers" P"1.dummy" A"3HC Steppers"
 ##### Linear analog notes
 
 #### Current loop
+
+*Supported in RRF 3.7.0 and in RRF 3.6.4 and earlier only.*
 
 ##### Additional parameters for current loop sensors
 
@@ -4833,7 +4835,7 @@ RepRapFirmware does not adjust the extrusion factor to account for the layer hei
 
 ### Parameters
 
-* **Sn** (RRF 3.5.0 and later only, optional, default 0) Accepted but has no effect: the axes and extruders are released as described under Notes whether S0 or S1 is given
+* **Sn** (RRF 3.5.0 and later only, optional, default 0) S1 keeps the owned axes and extruders when M400 is used inside a homing, tool change, pause or resume macro, see Notes
 
 ### Examples
 <br>
@@ -4845,7 +4847,7 @@ M400     ; wait until motion stops, in RRF 3.5.0 and later with multiple motion 
 
 Finishes all current moves and thus clears the buffer. G4 P0 waits the same way when the input stream has commanded motion since it last waited for motion to stop.
 
-In RRF 3.5.0 and later with multiple motion systems, waiting for motion to stop releases the axes and extruders owned by the current motion system, except the X and Y axes and the extruders used by its current tool. Every command that waits for motion to stop does this, including G4, so M400 S1 does not keep the axes owned. Owned axes are only kept while a homing, probing or tool change macro is running.
+In RRF 3.5.0 and later with multiple motion systems, waiting for motion to stop releases the axes and extruders owned by the current motion system, except the X and Y axes and the extruders used by its current tool. Every command that waits for motion to stop does this, including G4, except while a homing, probing, tool change, pause or resume macro is running. Inside such a macro M400 still releases them unless S1 is given, but not while probing.
 
 In RRF 3.7 and later, M400 re-reads the machine position from the motors only when a move may have stopped short of its target, for example a homing, probing or stall-detection move. Earlier versions did so on every M400, which quantised the current position to whole motor steps and could distort a following G2 or G3 arc.
 
@@ -8106,7 +8108,7 @@ Note: In firmware 2.02 up to 3.3 the only form of input shaping supported is Dyn
 
 ## M594: Enter/Leave Height Following mode
 
-*In RRF 3.7 and later, supported on Duet 3 MB6HC and MB6XD only*
+*Supported in RepRapFirmware 3.x up to 3.7.1. In RRF 3.7.0 and 3.7.1, supported on Duet 3 MB6HC and MB6XD only. Not supported in RRF 3.7.2 and later.*
 
 Height following mode allows the Z position of the tool to be controlled by a PID controller using feedback from a sensor. See also [M951](/User_manual/Reference/Gcodes/M951){target=_blank} for configuration.
 
@@ -9485,7 +9487,7 @@ M950 E0 C"led" T2              ; create an RGBW NeoPixel LED strip on the LED po
 
 ## M951: Set height following mode parameters
 
-*Supported in RepRapFirmware 3.x. In RRF 3.7 and later, supported on Duet 3 MB6HC and MB6XD only.*
+*Supported in RepRapFirmware 3.x up to 3.7.1. In RRF 3.7.0 and 3.7.1, supported on Duet 3 MB6HC and MB6XD only. Not supported in RRF 3.7.2 and later.*
 
 Height following mode allows the Z position of the tool to be controlled by a PID controller using feedback from a sensor. See also M594.
 
@@ -9876,7 +9878,7 @@ This command triggers a firmware update if the necessary files are present on th
 
 * **Snnn** Firmware module number(s), default 0
 * **Bnnn** CAN address of the board to be updated (RRF 3.0 and later, Duet 3 only)
-* **P"filename"** Filename of firmware binary to use (RRF 3.3 and later), not available in conjunction with S3
+* **P"filename"** Filename of firmware binary to use (RRF 3.3 and later), ignored when B addresses an expansion or tool board
 * **F[feed]** Set package feed for DSF packages (RRF 3.5 and later, SBC only)
 * **V[version]** Install a specific DSF/RRF combination (RRF 3.5 and later, SBC only)
 
@@ -9905,7 +9907,7 @@ M997 S4                              ; update firmware on connected PanelDue
   * **3** - update the bootloader on the CAN-connected Duet 3 expansion board specified by the B parameter (see [Updating the bootloader on Duet 3 expansion and tool boards](/User_manual/RepRapFirmware/Updating_bootloader){target=_blank})
   * **4** - update PanelDue firmware (RRF 3.2 and later; see [PanelDue firmware update instructions](/User_manual/RepRapFirmware/Updating_PanelDue){target=_blank}).
 * **B** parameter: On Duet 3 only this command takes an optional B (board number) parameter which is the CAN address of the board to be updated, default 0 (i.e. main board).
-* **P** parameter (RRF 3.3 and later): The optional P parameter can be used to provide the filename of the file to be used for updating a module. This can either be just a filename, in which case directories.firmware (0:/firmware) is prepended to it, or an absolute path to the file to be used. The P parameter cannot be used with multiple modules, e.g. S1:4. The P parameter is ignored when S3 is used (bootloader update).
+* **P** parameter (RRF 3.3 and later): The optional P parameter can be used to provide the filename of the file to be used for updating a module. This can either be just a filename, in which case directories.firmware (0:/firmware) is prepended to it, or an absolute path to the file to be used. The P parameter cannot be used with multiple modules, e.g. S1:4. The P parameter is ignored when B addresses an expansion or tool board, including bootloader updates with S3, because the file name is derived from the board type.
 * **F** and **V** parameters: In SBC mode from RRF 3.5 and later, `M997 S2` can be used to install the latest DSF and security-related packages on DuetPi (via `apt update`/`unattended-upgrade`). It also supports two optional arguments:
   * F"[feed]" - Set package feed for DSF packages where `<feed>` can be `stable` (default), `unstable`, `stable-x.y`, or `unstable-x.y` where x.y corresponds to a version, e.g. 3.4 or 3.5.
   * V"[version]" - Install a specific DSF/RRF combination (must not be used together with `M997 F`). Example: `M997 S2 V"3.6.3"`
@@ -9945,6 +9947,7 @@ Restarts the firmware using a software reset.
 * *This command can be used without any additional parameters.*
 * **Bnnn** Optional CAN address of the board to restart (defaults to 0)
 * **P"ERASE"** (optional) Put the board into firmware upload mode, see Notes
+* **An** (optional, RRF 3.2 and later) Serial channel of a PanelDue, numbered as in M575. Resets that PanelDue instead of the Duet, or with P"ERASE" erases its firmware so that it starts in its bootloader. If the channel is not enabled, the Duet restarts instead
 
 ### Examples
 <br>
