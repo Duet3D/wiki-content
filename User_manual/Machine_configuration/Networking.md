@@ -2,7 +2,7 @@
 title: Setting up networking on Duet
 description: This document covers networking options in more detail, including setting up a Duet mainboards with WiFi in Access Point mode, and direct connections to Ethernet-enabled Duets. 
 published: true
-date: 2026-11-16T22:39:48.642Z
+date: 2026-12-17T10:19:31.300Z
 tags: 
 editor: markdown
 dateCreated: 2021-11-30T23:07:58.871Z
@@ -96,6 +96,25 @@ If you are unable to directly cable the Duet to your network router, you can con
 **Note:** the IP addresses in the following diagram are an example of how a network may be configured. Your network may use different IP addresses and ranges.
 
 ![networking_06.png](/manual/configuration/networking_06.png)
+
+# Using runonce.g macro to set up networking.
+
+You can use the 'runonce.g' macro to set up networking, if you don't have serial terminal access to the mainboard. If file runonce.g is present at startup, it is run after running config.g and activating the network, and then deleted. Create a text file in a text editor, name it 'runonce.g' and copy it to the /sys folder on the SD card. It should contain:
+
+<br>
+<pre class="cblock">
+M552 S-1       ; turn off wifi
+G4 S2          ; wait for wifi state to change
+M552 S0        ; turn on wifi in idle mode
+G4 S2          ; wait for wifi state to change
+M588 S"*"      ; if necessary, delete all existing saved SSIDs
+G4 S2          ; wait for wifi state to change
+M587 S"your-network-ssid" P"your-network-password" ; add new SSID
+G4 S2          ; wait for wifi state to change
+M552 S1        ; enable networking
+</pre>
+
+
 
 # MAC addresses
 
