@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-17T13:27:21.440Z
+date: 2026-12-17T14:09:13.971Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -5809,7 +5809,7 @@ Defines the points for G32 bed probing. The P value is the index of the point (i
 
 * **Knnn** Sets/selects probe number. If there is no K parameter then 0 is used. You can ignore this parameter if you have only one probe.
 * **Pnnn** Probe type
-* **C"name"** Specifies the input pin and the optional modulation pin. This parameter is mandatory, except for probe type 0 (manual probing) and 10 (Z motor stall detection).
+* **C"name"** Specifies the input pin and the optional modulation pin. This parameter is mandatory, except for probe type 0 (manual probing) and 10 (Z motor stall detection). In RRF 3.7.2 and later, "nil" as the input pin is refused for probe types that need one.
 * **Hnnn** or **Hnnn:nnn** Dive height (mm). The height above the trigger height from which probing starts. The second dive height is supported in RRF 3.5.1 and later, see notes below.
 * **Fnnn** or **Fnnn:nnn** or **Fnnn:nnn:nnn** Feedrate (i.e. probing speed, mm/min). Initial fast probe followed by probing at second speed is supported in RRF 3.3 and later. Third speed for scanning Z probe is supported in RRF 3.5.0 and later.
 * **Tnnn** Travel speed to and between probe points (mm/min). This is also the Z lift speed after probing. The corresponding axis speed limits set by M203 will be used instead if they are lower.
@@ -6964,7 +6964,7 @@ In RRF 3.4 and later, if you need to find the average heater PWM, you can query 
 * **Ynnn** Position of Y endstop: 0 = none, 1 = low end, 2 = high end.
 * **Znnn** Position of Z endstop: 0 = none, 1 = low end, 2 = high end.
 * **Ennn** Extruder number (RRF 3.7.0 and later). Binds a general purpose input port as the filament endstop for that extruder: the P parameter gives the number of an input port created by M950 J. P-1 reverts the extruder to motor stall detection (the default). Cannot be combined with axis parameters in the same command.
-* **P"pin_name"** Defines the pin name(s) that the endstop(s) for the specified axis are connected to, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. Needed when S=1. May need `!` before pin name to invert signal, or `^` to enable the pullup resistor, for example on the Duet 2 expansion header if using the pins directly without a DueX5.
+* **P"pin_name"** Defines the pin name(s) that the endstop(s) for the specified axis are connected to, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. Needed when S=1. May need `!` before pin name to invert signal, or `^` to enable the pullup resistor, for example on the Duet 2 expansion header if using the pins directly without a DueX5. In RRF 3.7.2 and later, "nil" is refused unless the endstop position is 0, where `M574 X0 P"nil"` deletes the endstop.
 * **Snnn** 1 = switch-type (e.g. microswitch) endstop input, 2 = Z probe (when used to home an axis other than Z), 3 = single motor load detection, 4 = multiple motor load detection, 5 = encoder position error (see Notes).
 * **Knnn** Optional Z probe number (3.5 or later, only for S2, defaults to 0)
 
@@ -7875,7 +7875,7 @@ Note that filament monitoring in RRF is only active when printing from SD card, 
   * 5 = Duet3D laser sensor
   * 6 = Duet3D laser sensor with microswitch
   * 7 = pulse-generating sensor
-* **C"name"** Pin name the filament sensor is connected to (RRF3 only), see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. DueX2/5 users, see Notes below.
+* **C"name"** Pin name the filament sensor is connected to (RRF3 only), see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. DueX2/5 users, see Notes below. In RRF 3.7.2 and later, "nil" is refused when creating a filament monitor; use P0 to delete one.
 * **Sn** 0 = disable filament monitoring (default), 1 = enable filament monitoring when printing from SD card, 2 = enable filament monitoring all the time (S2 is supported in RRF 3.5.0 and later). Filament monitors accumulate calibration data (where applicable) even when filament monitoring is disabled.
 
 **Additional parameters for Duet3D rotating magnet filament monitor**
@@ -9296,7 +9296,7 @@ In RRF 3.7.2 and later, when C gives an existing GPIO/servo output or spindle ne
 * **Rnn** Spindle number
 * **Dn** (Duet 3 MB6HC only) SD slot number. The only value supported is 1.
 * **En** LED strip number
-* **C"name"** Pin name(s) and optional inversion status, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. Pin name "nil" frees up the pin. A leading '!' character inverts the input or output. A leading '^' character enables the pullup resistor^1^. The '^' and '!' characters may be placed in either order.
+* **C"name"** Pin name(s) and optional inversion status, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. Pin name "nil" frees up the pin. In RRF 3.7.2 and later, "nil" is refused as the first of several heater or fan pin names, for example `C"nil+out2"`. A leading '!' character inverts the input or output. A leading '^' character enables the pullup resistor^1^. The '^' and '!' characters may be placed in either order.
 * **Qnn** (optional) PWM frequency in Hz. Valid range: 1-65535, default: 500 for GpOut pins, 250 for fans and heaters. Max value for heaters 1000, to avoid overheating the MOSFETs. For LED strips (supported in RRF 3.5.0 and later only) this is the LED clock frequency.
 * **Tn** When creating a heater: temperature sensor number, required (see [M308](/User_manual/Reference/Gcodes/M308)). When creating an LED strip (supported in RRF 3.5.0 and later only): LED type (optional): 0 = DotStar, 1 = RGB NeoPixel (default), 2 = RGBW NeoPixel. DotStar LEDs can normally be assigned only to an output intended for them. When creating a spindle, type of spindle control (RRF 3.6.0 and later): T0 (default) = enable/direction inputs, T1 = forward/reverse inputs.
 * **Bn** When creating a heater: optional ambient temperature sensor number (supported in RRF 3.7.0 and later). For example, when creating a tool heater that operates in a heated chamber, this would be the chamber temperature sensor.
