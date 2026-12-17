@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-17T10:17:24.402Z
+date: 2026-12-17T10:20:54.501Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -7758,22 +7758,7 @@ M587 X2 E"ca.pem" S"test-ap" U"bob" P"hello"  ; Connect to AP "test-ap" with EAP
 > **Important!** Do not use M587 within config.g. As well as being a security hazard, writing the access point parameters to the WiFi chip every time you start the Duet may eventually wear out the flash memory. Also, the WiFi module does not get enabled until the end of running config.g (see [this forum thread](https://forum.duet3d.com/post/42798){target=_blank} for an explanation). It is better to use a macro to send M587.
 {.is-warning}
 
-### Using runonce.g macro to set up networking.
-
-You can use the 'runonce.g' macro to set up networking, if you don't have serial terminal access to the mainboard. If file runonce.g is present at startup, it is run after running config.g and activating the network, and then deleted. Create a text file in a text editor, name it 'runonce.g' and copy it to the /sys folder on the SD card. It should contain:
-
-<br>
-<pre class="cblock">
-M552 S-1       ; turn off wifi
-G4 S2          ; wait for wifi state to change
-M552 S0        ; turn on wifi in idle mode
-G4 S2          ; wait for wifi state to change
-M588 S"*"      ; if necessary, delete all existing saved SSIDs
-G4 S2          ; wait for wifi state to change
-M587 S"your-network-ssid" P"your-network-password" ; add new SSID
-G4 S2          ; wait for wifi state to change
-M552 S1        ; enable networking
-</pre>
+You can use the 'runonce.g' macro to set up networking, if you don't have serial terminal access to the mainboard. See [Using runonce.g macro to set up networking](https://docs.duet3d.com/en/User_manual/Machine_configuration/Networking#using-runonceg-macro-to-set-up-networking).
 
 ## M587.1: Start network scan
 
