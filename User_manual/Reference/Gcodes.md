@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-17T10:21:42.210Z
+date: 2026-12-17T13:27:21.440Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -598,8 +598,8 @@ This form of the G10 command is recognised by having a P combined with at least 
 ### Parameters
 
 * **Pnnn** Tool number
-* **Rnnn** Standby temperature(s)
-* **Snnn** Active temperature(s)
+* **Rnnn** Standby temperature(s), at most one per tool heater. A single value applies to all heaters of the tool.
+* **Snnn** Active temperature(s), at most one per tool heater. A single value applies to all heaters of the tool.
 
 ### Order dependency
 
@@ -1607,7 +1607,7 @@ Available in RepRapFirmware 3.3 and later.
 * **V** V axis
 * **W** W axis
 * ... or any other defined axis
-* **E[n]** Extruder drive(s)
+* **E[n]** Extruder drive(s), each lower than the number of extruders configured with M584
 * **Snnn** Idle timeout in seconds (RRF 3.5 and later). If S is given without any axis or extruder parameters, no motors are enabled.
 
 ### Examples
@@ -1631,7 +1631,7 @@ Enables all axis and extruder motors when used without parameters. Motors can al
 * **V** V axis
 * **W** W axis
 * ... or any other defined axis
-* **E[n]** Extruder drive(s)
+* **E[n]** Extruder drive(s), each lower than the number of extruders configured with M584
 * **Snnn** Idle timeout in seconds. If S is given without any axis or extruder parameters, no motors are disabled.
 
 ### Examples
@@ -4407,7 +4407,7 @@ M308 is supported in RepRapFirmware 3. If running RRF2.x or earlier, use M305.
 ### Parameters
 
 * **Sn** Sensor number
-* **P"pin_name"** The name of the control board pin that this sensor uses. For thermistors it is the thermistor input pin name, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. For sensors connected to the SPI bus it is the name of the output pin used as the chip select.
+* **P"pin_name"** The name of the control board pin that this sensor uses. For thermistors it is the thermistor input pin name, see [Pin Names](/User_manual/RepRapFirmware/Migration_RRF2_to_RRF3#pin-names){target=_blank}. For sensors connected to the SPI bus it is the name of the output pin used as the chip select. In RRF 3.7.2 and later, an M308 command for an existing sensor that names a port and fails deletes the sensor.
 * **Y"sensor_type"** The sensor and interface type. See tabs below. (Also "current-loop" in RRF 3.7.0 and in RRF 3.6.4 and earlier)
 * **A"name"** Sensor name (optional), displayed in the web interface
 * **Uu, Vv** (RRF 3.5 and later, optional, default zero) Temperature reading offset and slope adjustment parameters. The temperature in °C read from the sensor is adjusted as follows: `adjustedReading = (rawReading * (1.0 + v)) + u`
@@ -5756,7 +5756,7 @@ This tells software the tangents of the angles between the axes of the machine o
 * **X,Y,U,V,W,A,B,C...aaa:bbb** Minimum and maximum coordinates of an arbitrary axis (except Z) to probe (RRF >=3.3)
 * **Raaa** Radius to probe
 * **Saaa** Probe point spacing (RepRapFirmware 1.19 and later also support **Saaa:bbb**)
-* **Pnn** or **Pxx:yy** (RRF 2.02 and later) Number of points to probe in the X and Y axis directions (alternative to specifying the probe point spacing)
+* **Pnn** or **Pxx:yy** (RRF 2.02 and later) Number of points to probe in the X and Y axis directions (alternative to specifying the probe point spacing). A value below 2 uses the default spacing of 20mm for that axis (RRF 3.7.2 and later).
 
 All values in mm.
 
@@ -5774,6 +5774,7 @@ Defines the grid for [G29 Mesh Bed probing](/User_manual/Reference/Gcodes/G29){t
 
 ##### Notes
 
+* Exactly two axes other than Z must be given.
 * In RRF 3.3 and later, it is possible to use an arbitrary axis pair for probing, e.g. X-A or U-C. When using **Raaa** to define a radius this will default to X-Y.
 * For Cartesian printers, specify minimum and maximum X and Y values to probe and the probing interval. For Delta printers, specify the probing radius. If you define both, the probing area will be the intersection of the rectangular area and the circle. 
 * See [Firmware configuration limits](/User_manual/RepRapFirmware/RepRapFirmware_overview#firmware-configuration-limits) for the number of probe points each Duet board and firmware version supports. Can be 961 (31x31 grid) or 441 (21x21 grid). In RRF 1.x - 121 on the Duet 06/085 (enough for an 11x11 grid).
@@ -6207,7 +6208,7 @@ In firmware 1.20 and later, M562 with no parameters will clear a heater fault on
 
 * **Pnnn** Tool number (0 to 49 in RRF 3.x)
 * **S"name"** Tool name (optional)
-* **Dnnn** Extruder drive(s)
+* **Dnnn** Extruder drive(s), each lower than the number of extruders configured with M584
 * **Hnnn** Heater(s)
 * **Fnnn** Fan number(s) to use as print cooling fans for this tool (RepRapFirmware 1.16 and later)
 * **Xnnn** Axis or axes to map X movement to (RepRapFirmware 1.16 and later)
@@ -6230,7 +6231,7 @@ M563 P1 D-1 H-1 ; Delete tool 1
 
 Tools are usually (though not necessarily) extruders. Normally an M563 command to define a tool is immediately followed by a G10 command to set the tool's offsets and temperatures (temperatures can also be set with M568).
 
-**P** The 'P' field specifies the tool number. In RRF3, tool numbers may be between 0 and 49. In RRF2 they may be between 0 and 65535. If you use the M563 command with a P value for a tool that has already been defined, and you provide any other parameters, that tool is redefined using the new values you provide.
+**P** The 'P' field specifies the tool number. In RRF3, tool numbers may be between 0 and 49. In RRF2 they may be between 0 and 65535. If you use the M563 command with a P value for a tool that has already been defined, and you provide any other parameters, that tool is redefined using the new values you provide. In RRF 3.7.2 and later an invalid redefinition is rejected and the existing tool is kept.
 
 **D** The 'D' field specifies the drive(s) used by the tool - in the first example drives 0, 2 and 3. The 'D' field number corresponds to the 'E' parameter defined in the M584 command. '0' means first 'E' driver in M584 and so on. Drive 0 is the first drive in the machine after the movement drives (usually X, Y and Z). If there is no 'D' field the tool has no drives. Tools are driven using multiple values in the 'E' field of G1 commands, each controlling the corresponding drive in the 'D' field above, as follows:
 <br>
@@ -6376,8 +6377,8 @@ The number of E values must be the same as the number of drives of the tool. If 
 ### Parameters
 
 * **Pnnn** Tool number. If this parameter is not provided, the current tool is used.
-* **Rnnn** Standby temperature(s)
-* **Snnn** Active temperature(s)
+* **Rnnn** Standby temperature(s), at most one per tool heater. A single value applies to all heaters of the tool.
+* **Snnn** Active temperature(s), at most one per tool heater. A single value applies to all heaters of the tool.
 * **Fnnn** Spindle RPM
 * **An** Required heater state: 0 = off, 1 = standby temperature(s), 2 = active temperature(s). Supported in RRF 3.3 and later. If there is a current tool and the P parameter specifies a different tool, then any heaters used by the current tool are not affected.
 
@@ -6439,7 +6440,7 @@ After turning off, G1 commands must send as many E values as the tool has drives
 * **Snnn** Direction of movement of the motor(s) attached to this driver: 0 = backwards, 1 = forwards (default 1)
 * **Rnnn** Driver enable polarity: 0 = active low, 1 = active high, -1 = driver is always disabled and is not monitored, and in the case of external drivers the error input is ignored (default 0)
 * **Tnnn** (firmware 1.14 and later) Minimum driver step pulse width and interval in microseconds
-* **Taa:bb:cc:dd** (firmware 1.21 and later) Minimum driver step pulse width, step pulse interval, direction setup time and direction hold time, in microseconds (only applies to external drivers connected to Duet 2, Duet 3 Mini 5+, Duet 3 MB6XD and Duet 3 Expansion 1XD)
+* **Taa:bb:cc:dd** (firmware 1.21 and later) Minimum driver step pulse width, step pulse interval, direction setup time and direction hold time, in microseconds (only applies to external drivers connected to Duet 2, Duet 3 Mini 5+, Duet 3 MB6XD and Duet 3 Expansion 1XD). In RRF 3.7.2 and later each value may be at most 100 microseconds.
 * **Dnn** (firmware 2.0 and later, only applies to TMC2660, TMC22xx, TMC2160 and TMC5160 stepper drivers) Driver mode: 0=constant off time, 1=random off time (TMC2660 drivers only), 2=spreadCycle, 3=stealthChop (mode 3 for TMC22xx/TMC2160/TMC5160 only), 4=Closed Loop, 5=Assisted open loop (modes 4 and 5 are only for Duet 3 closed loop controllers and motors such as the [1HCL](/Duet3D_hardware/Duet_3_family/Duet_3_Expansion_1HCL){target=_blank} and the [Motor23CL](/Duet3D_hardware/Duet_3_family/Duet_3_Motor_23CL){target=_blank}). The default is spreadCycle for all drivers from RRF 3.4, and stealthChop2 for TMC22xx in RRF 3.3 and earlier. In stealthChop mode the drivers will switch over to spreadCycle automatically at high speeds, see the V parameter.
 * **Fnn** (firmware 2.02 and later) Off-time in the chopper control register, 1 to 15
 * **Cnnnn** (firmware 2.0 and later, only applies to TMC2660, TMC22xx, TMC2160 and TMC5160 stepper drivers) Lowest 17 bits of the chopper control register value. On TMC22xx, TMC2160 and TMC5160 drivers only the TOFF, HSTRT, HEND and TBL fields are used. In RRF 3.7.0 and later the TPFD, FD3 and DISFDCC fields can also be set on TMC2160, TMC5160 and TMC2240 drivers, and M569 reports only the bits of the chopper control register that the C parameter can set. See the CHOPCONF register in the driver datasheet for the bit positions of these fields.
@@ -6902,8 +6903,8 @@ In RepRapFirmware 3.7.1 and later a second port can be given that is turned on w
 
 ### Parameters
 
-* **Dnnn** Extruder number(s). If the D parameter is not given, the extruders of the current tool are used.
-* **Snnn** or **Snnn:nnn** Pressure advance amount (in seconds) to use for that extruder or extruders (two values are allowed only in RRF 3.7.0 and later)
+* **Dnnn** Extruder number(s), each lower than the number of configured extruders. If the D parameter is not given, the extruders of the current tool are used.
+* **Snnn** or **Snnn:nnn** Pressure advance amount (in seconds), not negative, to use for that extruder or extruders (two values are allowed only in RRF 3.7.0 and later)
 * **Lnnn** Pressure advance distance at which to switch from the first S value to the second (RRF 3.7.0 and later). Required when two S values are given.
 
 ### Examples
@@ -7309,7 +7310,7 @@ The optional P string is sent to the Roland if R is 1. It is permissible to call
   * R0 (trigger at any time, default for a newly-created trigger)
   * R1 (trigger only when printing a file from SD card)
   * R2 (only when not printing a file from SD card, supported in RRF 3.2 and later)
-* **P** Specify one or more input pin numbers that you created using M950 with the J parameter, or -1 to delete the trigger
+* **P** Specify one or more input pin numbers that you created using M950 with the J parameter, or -1 to delete the trigger. Input numbers at or above the board's MaxGpInPorts limit are ignored (RRF 3.7.2 and later).
 * **X**, **Y**, **Z** or any other axis letter(s): axes whose endstop switches are to cause the trigger
 * **S** Whether trigger occurs on an inactive-to-active edge of the inputs specified by the P and axis letter parameters (S1, default), active-to-inactive edge (S0), or ignores that input (S-1).
 * **Kn** Action when the trigger fires (RRF 3.7.1 and later): K0 emergency stop, K1 pause the print, K2 run the macro file sys/trigger#.g, K3 feed hold, K4 feed hold and abort. If K is not given, trigger 0 uses K0, trigger 1 uses K1 and all other triggers use K2.
@@ -7443,7 +7444,7 @@ M582 T3 S1 ; set trigger #3 pending unconditionally
 * **Xnnn** Driver number(s) for X motor(s)
 * **Ynnn** Driver number(s) for Y motor(s)
 * **Znnn** Driver number(s) for Z motor(s)
-* **Ennn** Driver number(s) for E motor(s)
+* **Ennn** Driver number(s) for E motor(s). The number of extruders is limited by MaxExtruders and by MaxAxesPlusExtruders minus the number of axes, see firmware configuration limits.
 * **Unnn, Vnnn, Wnnn, Annn, ...** Additional axes and driver number(s). Available axis names are UVWABCDabcdef, additionally ghijklmnopqrstuvwxyz on Duet 3 MB6HC and MB6XD only.
 * **Rn** (optional) 0 = axes created in this command are linear, 1 = axes created are rotational. If not present, RRF assumes UVW are linear and ABCD are rotational.
 * **Sn** (optional) 0 = axes created in this command are treated as linear in feedrate calculations and measurement units of these axes are converted between inches and mm if G20 is in effect; 1 = axes created are treated as rotational in feedrate calculations and measurement units of these axes are not affected by G20. See section 2.1.2.5 of the NIST GCode standard for how the feedrate is interpreted. Default is S0 for linear axes and S1 for rotational axes (see the R parameter).
@@ -7456,6 +7457,7 @@ M582 T3 S1 ; set trigger #3 pending unconditionally
 * **VERY IMPORTANT!** X (driver 0), Y (driver 1) and Z (driver 2) are assigned by default. 
 * There are no default extruder drives; all extruder drives must be declared explicitly using M584.
 * Using M584 to map drivers to axes does not affect endstop inputs. Endstop inputs for each axis need to be defined. 
+* Drivers that do not exist are rejected. For an axis the remaining drivers are still assigned. For E, in RRF 3.7.2 and later, the extruder mapping stays unchanged. Drivers on CAN boards that have not reported to the mainboard yet are accepted.
 * In RRF 3.6 and later, if M584 assigns drivers to an axis or extruder that uses phase stepping, that axis or extruder is changed to step and direction mode. Use [M970](/User_manual/Reference/Gcodes/M970){target=_blank} after M584 to enable phase stepping again.
 
 #### RepRapFirmware 3.4.x and earlier
@@ -8208,7 +8210,7 @@ This command is used in print files when multiple movement systems are being use
 
 * **Pn** Keepout zone number, default 0
 * **Sn** (optional) S1 = activate keepout zone (default if any axes are specified), S0 = deactivate keepout zone
-* **X,Y...aaa:bbb** Axis identifier and limits for that axis
+* **X,Y...aaa:bbb** Axis identifier and limits for that axis, both values required. In RRF 3.7.2 and later an error in any axis leaves the zone unchanged.
 
 ### Example
 
@@ -8625,7 +8627,7 @@ M671 X-15.0:100.0:215.0 Y220.0:-20.0:220.0 ; Z pivot points are at (-15,220), (1
 
 * M671 is used to define the **pivot points** of the bed or gantry where it connects to the Z axis. These pivot points are often at each leadscrew, but may also be offset from the leadscrews, if the bed/gantry rests on a carriage extending out from the leadscrew, for example on a kinematic mount.
 
-* When this command is used to define the pivot point positions, the numbers of X and Y coordinates must both be equal to the number of drivers used for the Z axis (see the [M584](/User_manual/Reference/Gcodes/M584){target=_blank} command). This allows the firmware to perform bed levelling by adjusting the Z motors individually after bed probing. See the [G32](/User_manual/Reference/Gcodes/G32){target=_blank} command.
+* When this command is used to define the pivot point positions, the numbers of X and Y coordinates must both be equal to the number of drivers used for the Z axis (see the [M584](/User_manual/Reference/Gcodes/M584){target=_blank} command). This allows the firmware to perform bed levelling by adjusting the Z motors individually after bed probing. See the [G32](/User_manual/Reference/Gcodes/G32){target=_blank} command. In RRF 3.7.2 and later, X and Y lists of different lengths are rejected and the pivot points stay unchanged.
 
 * The X and Y coordinates in M671 are measured from the origin X0,Y0 set by [M208](/User_manual/Reference/Gcodes/M208){target=_blank}. 
 
@@ -9110,7 +9112,7 @@ This sets the stall detection parameters and optionally the low-load current red
 
 * **Pnnn:nnn:...** Drive number(s) to configure
 * **X,Y,Z,U,V,W,A,B,C** Axes to configure (alternative to using the P parameter)
-* **Ennn:nnn:...** Extruder number(s) to configure (alternative to using the P parameter)
+* **Ennn:nnn:...** Extruder number(s) to configure (alternative to using the P parameter). Numbers of extruders that are not configured are ignored.
 * **Snnn** Stall detection threshold (see notes below)
 * **Fn** Stall detection filter mode, 1 = filtered (one reading per 4 full steps), 0 = unfiltered (default, 1 reading per full step)
 * **Hnnn** (optional) Minimum motor full steps per second for stall detection to be considered reliable, default 200
@@ -9278,6 +9280,8 @@ Also see [M118](/User_manual/Reference/Gcodes/M118){target=_blank}.
 M950 is used to create heaters, fans, GPIO ports, spindles (3.3 and later) and LED strips (3.5 and later), and to assign pins to them. Each M950 command assigns a pin or pins to a single device. Every M950 command must have **exactly one** of the H, F, J, P, S, R, D (for Duet 3 MB6HC only) or E (in RRF 3.5 and later) parameters.
 
 If an M950 command has C and/or Q parameters, then the pin allocation and/or frequency will be configured accordingly. Otherwise, the current configuration will be reported.
+
+In RRF 3.7.2 and later, when C gives an existing GPIO/servo output or spindle new pins, the old pins are switched off first. If the new pins are refused, the output or spindle is left without pins.
 
 ### Tabs {.tabset}
 
@@ -9808,7 +9812,7 @@ Configure the velocity constant used to scale the motor current in phase steppin
 
 ### Parameters
 
-* **X,Y,Z,E** Velocity constant, default 1000.0
+* **X,Y,Z,E** Velocity constant, default 1000.0, not negative
 
 ### Examples
 <br>
@@ -9830,7 +9834,7 @@ Configure the acceleration constant used to scale the motor current in phase ste
 
 ### Parameters
 
-* **X,Y,Z,E** Acceleration constant, default 50000.0
+* **X,Y,Z,E** Acceleration constant, default 50000.0, not negative
 
 ### Examples
 <br>
