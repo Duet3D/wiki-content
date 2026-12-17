@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-17T10:20:54.501Z
+date: 2026-12-17T10:21:42.210Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -7758,7 +7758,7 @@ M587 X2 E"ca.pem" S"test-ap" U"bob" P"hello"  ; Connect to AP "test-ap" with EAP
 > **Important!** Do not use M587 within config.g. As well as being a security hazard, writing the access point parameters to the WiFi chip every time you start the Duet may eventually wear out the flash memory. Also, the WiFi module does not get enabled until the end of running config.g (see [this forum thread](https://forum.duet3d.com/post/42798){target=_blank} for an explanation). It is better to use a macro to send M587.
 {.is-warning}
 
-You can use the 'runonce.g' macro to set up networking, if you don't have serial terminal access to the mainboard. See [Using runonce.g macro to set up networking](https://docs.duet3d.com/en/User_manual/Machine_configuration/Networking#using-runonceg-macro-to-set-up-networking).
+You can use the 'runonce.g' macro to set up networking, if you don't have serial terminal access to the mainboard. See [Using runonce.g macro to set up networking](/User_manual/Machine_configuration/Networking#using-runonceg-macro-to-set-up-networking){target=_blank}.
 
 ## M587.1: Start network scan
 
