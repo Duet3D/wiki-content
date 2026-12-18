@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-17T14:09:13.971Z
+date: 2026-12-18T19:11:26.326Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -5582,7 +5582,7 @@ M551 P"my-very-secret-word"
 * **Innn** (Optional) Number of the network interface to manage (defaults to 0). Only needed if the board supports more than one network interface, such as Duet 3 MB6HC revision 1.02 or later with the optional WiFi interface. On that board, I0 is the Ethernet interface and I1 is the WiFi interface.
 * **P"ssid"** (optional, RepRapFirmware 1.20 and later) SSID of network to connect to. The SSID and password must already have been registered using M587. If this parameter is not present, the WiFi will try to connect to the strongest network that is broadcasting its SSID and whose SSID has been registered using M587.
 * **Snnn** 0 = disable networking, 1 = enable networking as a client, 2 = enable networking as an access point, -1 = disable WiFi module
-* **Tn** (RRF 3.7 and later, only together with S) 1 = enable TLS support, 0 = no TLS (default), -1 = delete the certificate and key stored on the WiFi module, then start without TLS. TLS needs an ESP32-based WiFi module running WiFi firmware 2.4.0 or later.
+* **Tn** (RRF 3.7 and later, standalone mode only, only together with S) 1 = enable TLS support, 0 = no TLS (default), -1 = delete the certificate and key stored on the WiFi module, then start without TLS. TLS needs an ESP32-based WiFi module running WiFi firmware 2.4.0 or later.
 
 ##### Examples
 <br>
