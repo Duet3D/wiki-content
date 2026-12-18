@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-18T19:11:26.326Z
+date: 2026-12-18T19:16:03.553Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -9626,7 +9626,7 @@ This command configures an accelerometer.
 <pre class="cblock">
 M955 P0 C"spi.cs1+spi.cs0" I10 ; configure accelerometer on mainboard using SPI pins and specify orientation 
 M955 P0 C"3.spi.cs1+spi.cs0" I10 ; configure accelerometer on expansion board 3 using SPI pins and specify orientation 
-M955 P0 C"120.i2c.lis" I10  ; configure accelerometer 0 as I2C-connected accelerometer on SZP (CAN address 120) with orientation 10 and default resolution
+M955 P0 C"120.i2c.lis" I10 ; configure accelerometer 0 as I2C-connected accelerometer on SZP (CAN address 120) with orientation 10 and default resolution
 M955 P1 C"121.i2c.lis" I10  ; configure accelerometer 1 as the accelerometer on the tool board with CAN address 121
 </pre>
 
@@ -9691,7 +9691,7 @@ This command causes the specified number of accelerometer samples to be collecte
 ###### Examples
 <br>
 <pre class="cblock">
-M956 P0 A0 S2000  ; collect 2000 samples from accelerometer 0 immediately</pre>
+M956 P0 A0 S2000 ; collect 2000 samples from accelerometer 0 immediately</pre>
 
 ##### Notes
 
