@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-18T19:16:03.553Z
+date: 2026-12-19T11:56:43.736Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -905,7 +905,7 @@ G30 P3 X180 Y180 Z-99999 S-1 ; As previous example but just report the height er
 
 This probes the bed starting at the current height.  Depending on the value of the S parameter (0, -1, -2 or -3) it can be used to home the Z axis, to measure the Z probe trigger height, to adjust the Z offset of the current tool, or to adjust the Z probe trigger height.
 
-* G30, G30 S0 or G30 S-4 or lower are just normal probes. When the probe is triggered, sets the Z coordinate to the probe trigger height.
+* G30, G30 S0 or G30 S-4 or lower are just normal probes. When the probe is triggered, sets the Z coordinate to the probe trigger height plus the H parameter if one is given. In RRF 3.7.1 and earlier H was ignored when the probe was tapped only once.
 * G30 S-1 probes and reports the Z value when the probe triggers.
 * G30 S-2 probes and adjusts the tool Z offset to make the actual stop height match the configured value. A tool must be selected first when using G30 S-2.
 * G30 S-3 probes and adjusts the probe trigger height to match the actual stop height.
