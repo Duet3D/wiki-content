@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-19T11:56:43.736Z
+date: 2026-12-22T12:20:27.608Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -909,6 +909,8 @@ This probes the bed starting at the current height.  Depending on the value of t
 * G30 S-1 probes and reports the Z value when the probe triggers.
 * G30 S-2 probes and adjusts the tool Z offset to make the actual stop height match the configured value. A tool must be selected first when using G30 S-2.
 * G30 S-3 probes and adjusts the probe trigger height to match the actual stop height.
+
+If Z is already homed, the probing move ends at (M208 Z minimum - first dive height + trigger height). If Z is not homed, the probing move ends at -1.1 times the Z axis length, so it can travel further than the full length of the axis if the probe does not trigger. To home Z, use G28 Z, which flags Z as not homed before it runs homez.g.
 
 **G30 with a P parameter**
 
