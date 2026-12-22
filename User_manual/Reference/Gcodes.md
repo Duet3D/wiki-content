@@ -2,7 +2,7 @@
 title: GCode dictionary
 description: 
 published: true
-date: 2026-12-22T12:20:27.608Z
+date: 2026-12-22T12:27:53.519Z
 tags: 
 editor: markdown
 dateCreated: 2021-04-27T14:09:24.591Z
@@ -5877,7 +5877,9 @@ The **C** parameter specifies the input pin and the optional modulation pin. See
 The **H** parameter:
 * Defines the dive height when Z probing, which is the height above the trigger height from which probing starts. 
 * The default is 3mm or 5mm depending on firmware version. You may wish to increase it during initial calibration. 
-* When using mesh bed compensation or running G30 commands with specified XY coordinates (for example from the bed.g file), the firmware moves the Z probe to this height above where it expects the bed to be before commencing probing. If the Z axis has been homed, the probing move ends at (M208 Z minimum - first dive height + trigger height), so with a Z minimum of 0 the maximum depth of probing is twice the dive height. The probing move is not limited by the M208 Z minimum. 
+* When using mesh bed compensation or running G30 commands with a P parameter and XY coordinates (for example from the bed.g file), the firmware moves the Z probe to this height above where it expects the bed to be before commencing probing. A G30 command without a P parameter starts probing from the current height instead.
+* The dive height also sets where the probing move ends. For G30 with the Z axis already homed, with or without a P parameter, the probing move ends at (M208 Z minimum - first dive height + trigger height). For mesh bed probing it ends at (trigger height - first dive height), whatever the M208 Z minimum is. When probing starts from the dive height and the Z minimum is 0, the maximum depth of probing is twice the dive height. The probing move is not limited by the M208 Z minimum.
+* If the Z axis is homed but its position is wrong, the probing move can end before the probe reaches the bed. The firmware then reports "Probe was not triggered during probing move". To home Z again, use G28 Z, not G30 on its own or M98 with homez.g. G28 flags Z as not homed, so the G30 command in homez.g can probe for more than the full length of the Z axis.
 * A large dive height will tolerate a very uneven bed or poor calibration. A small dive height will make probing faster, because the Z probe has less distance to travel before reaching the bed. 
 * From RRF 3.5.1, the H parameter supports two dive heights. When probing multiple times at the same point, the second and subsequent probes use the second dive height and it is calculated relative to the height at which the probe last triggered. The idea is to speed up probing if you make the second dive height smaller than the first.
 
