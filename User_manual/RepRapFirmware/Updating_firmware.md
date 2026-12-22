@@ -2,7 +2,7 @@
 title: Installing and Updating Firmware
 description: Instructions to update the main firmware on Duet 3 MB6HC and Duet 3 Mini 5+ in standalone mode, Duet 2 WiFi, Ethernet and Maestro, Duet Web Control (DWC) and the WiFi firmware on Duet 3 Mini 5+ WiFi and Duet 2 WiFi boards.
 published: true
-date: 2026-11-10T10:21:06.227Z
+date: 2026-12-22T14:13:26.630Z
 tags: 
 editor: markdown
 dateCreated: 2021-11-30T12:57:13.348Z
@@ -12,7 +12,7 @@ dateCreated: 2021-11-30T12:57:13.348Z
 
 <!-- * These instructions are focussed on updating firmware on current boards, and to RepRapFirmware 3.x. If you need instructions for older boards or older versions of the firmware, see [Installing and Updating Firmware (Legacy) **UPDATE LINK**]() -->
 > **For updating the firmware on a Duet board in SBC mode, see [SBC setup for Duet](/User_manual/Machine_configuration/SBC_setup).**
-The instructions below are for updating the firmware on Duet 3 (all boards, in standalone mode), Duet 2 WiFi, Ethernet and Maestro boards only. Using them to update a Duet board using a Single Board Computer (eg Raspberry Pi) may leave your board in an unresponsive state. 
+The instructions below are for updating the firmware on Duet 3 (all boards, in standalone mode), Duet 2 WiFi and Ethernet boards only. Using them to update a Duet board using a Single Board Computer (eg Raspberry Pi) may leave your board in an unresponsive state. 
 {.is-warning}
 * Check that you have [downloaded the correct firmware](https://github.com/Duet3D/RepRapFirmware/releases) before installing it. See section below regarding which files are needed for each board.
 * Make sure you download and save the files as bin or zip and check the files sizes match.
@@ -26,8 +26,8 @@ The instructions below are for updating the firmware on Duet 3 (all boards, in s
 
 Duet 3 MB6HC - RepRapFirmware 3.x
 Duet 3 MB6XD - RepRapFirmware 3.4 and later
-Duet 3 Mini 5+) - RepRapFirmware 3.2 and later
-Duet 2 (WiFi, Ethernet, Maestro) - RepRapFirmware 2.x, 3.x
+Duet 3 Mini 5+ - RepRapFirmware 3.2 and later
+Duet 2 (WiFi, Ethernet) - RepRapFirmware 2.x, 3.0 to 3.6.x
 Legacy Duet 0.6 and 0.85 - RepRapFirmware 1.x
 
 ## Downloading RepRapFirmware files
@@ -38,9 +38,12 @@ RepRapFirmware 2.x and 1.x are no longer developed. The last versions (dated 02/
 
 Our general advice is to use the [‘Latest release‘ version from GitHub](https://github.com/Duet3D/RepRapFirmware/releases/latest), unless you have a specific reason to use a 'beta' or 'RC' release. Beta and RC versions are marked ‘Pre-release’ on GitHub.
 
-Each 'release' version has a large zip file that contains all the files needed to update all Duet boards, e.g. in RRF 3.3 it is 'Duet2and3Firmware-3.3.zip'. Download this, without unzipping it. Individual binary files can also be downloaded, as needed. 
+> **Duet 2: do not use the 'Latest release' version.** RRF 3.7 and later do not support Duet 2. The last supported version is 3.6.x for Duet 2 WiFi and Ethernet. For these boards, use the latest 3.6.x release from the [list of releases](https://github.com/Duet3D/RepRapFirmware/releases){target=_blank}.
+{.is-warning}
 
-'Beta' and 'RC' releases are supplied as individual files, not as a convenient zip file, and need to be downloaded and installed individually.
+Each 'release' version has a large zip file that contains all the files needed to update all Duet boards supported by that release, e.g. in RRF 3.7.1 it is 'Duet3Firmware-3.7.1.zip'. In RRF 3.6 and earlier, the name starts with 'Duet2and3Firmware', e.g. 'Duet2and3Firmware-3.6.4.zip'. Download this, without unzipping it. Individual binary files can also be downloaded, as needed. 
+
+'Beta' and 'RC' releases may only be supplied as individual files, not as a zip file, and need to be downloaded and installed individually.
 
 ## Required files
 
@@ -50,28 +53,31 @@ Each Duet board needs up to four files to fully update the firmware and software
 
 **In-App programmer (IAP) binary** - This file is needed on the SD card and does the job of programming the firmware. There is a specific version for each Duet board. They don’t change with every firmware release, but new versions often accompany major firmware releases. You will get a message if it is missing, with the filename it expects, and (in DWC 3.3 and later) the location it expects to find it. If it is missing, check the firmware version your Duet is currently using, and download the iap file from the matching firmware version on the [Duet3D Github repository](https://github.com/Duet3D/RepRapFirmware/releases/). If the IAP file isn't included in the 'Assets' list of that firmware release, it should be in the .zip file for that release. Don't rename the iap file you have to the one it wants; most likely it won't work, but could cause other issues.
 
-**WiFi firmware binary** - Required for the ESP8266-based WiFi board on the Duet 2 WiFi and Duet 3 Mini 5+ WiFi. Use the same version that is supplied with the firmware you are flashing.
+**WiFi firmware binary** - Required for the WiFi module on the Duet 2 WiFi, the Duet 3 Mini 5+ WiFi, and the Duet 3 Mainboard 6HC if a WiFi module is fitted. Use the same version that is supplied with the firmware you are flashing.
 
 **Duet Web Control (DWC) zip** - Web-browser-based user interface for communicating and controlling all Duet boards. Use the same version that is supplied with the firmware you are flashing.
 
 ## Firmware file naming
 
-Below is the firmware files, and file names, required for each Duet board. Filenames are correct for RRF 3.3 and 3.4. Older versions of the firmware will have similar file names, but they have changed over time. Note that these files are for Standalone mode, NOT SBC mode (except for Duet 2 WiFi/Ethernet in SBC mode). See [SBC setup for Duet 3](/User_manual/Machine_configuration/SBC_setup) for updating a Duet with connected SBC.
+Below is the firmware files, and file names, required for each Duet board. Filenames are correct for RRF 3.7 for Duet 3 boards, and RRF 3.6 for Duet 2 boards. Older versions of the firmware will have similar file names, but they have changed over time. Note that these files are for Standalone mode, NOT SBC mode (except for Duet 2 WiFi/Ethernet in SBC mode). See [SBC setup for Duet 3](/User_manual/Machine_configuration/SBC_setup) for updating a Duet with connected SBC.
 
 | | **Firmware binary** | **IAP binary** | **WiFi firmware binary** | **Duet Web Control zip** |
 |---|---|
-| **Firmware .zip** | Duet2and3Firmware-[X.X.X].zip | Large .zip file that contains all the files needed to update all Duet boards.<br>[X.X.X] is the firmware version, e.g. '3.4.0'. Upload direct to Duet in DWC,<br>which will use and keep only the files it needs. ||||
-| **Duet 3 Mainboard 6HC** | Duet3Firmware_MB6HC.bin | Duet3_SDiap32_MB6HC.bin |  | DuetWebControl-SD.zip |
+| **Firmware .zip** | Duet3Firmware-[X.X.X].zip (RRF 3.7 and later)<br>Duet2and3Firmware-[X.X.X].zip (RRF 3.6 and earlier) | Large .zip file that contains all the files needed to update all Duet boards supported by that release.<br>[X.X.X] is the firmware version, e.g. '3.7.1'. Upload direct to Duet in DWC,<br>which will use and keep only the files it needs. ||||
+| **Duet 3 Mainboard 6HC** | Duet3Firmware_MB6HC.bin | Duet3_SDiap32_MB6HC.bin | DuetWiFiModule_32S3.bin (only if a WiFi module is fitted) | DuetWebControl-SD.zip |
 | **Duet 3 Mainboard 6XD** | Duet3Firmware_MB6XD.bin | Duet3_SDiap32_MB6XD.bin |  | DuetWebControl-SD.zip |
-| **Duet 3 Mini 5+** | Duet3Firmware_Mini5plus.uf2 | Duet3_SDiap32_Mini5plus.bin | DuetWiFiServer.bin | DuetWebControl-SD.zip |
+| **Duet 3 Mini 5+** | Duet3Firmware_Mini5plus.uf2 | Duet3_SDiap32_Mini5plus.bin | WiFi before v1.04: DuetWiFiServer.bin<br>WiFi v1.04 and later: DuetWiFiModule_32S3.bin | DuetWebControl-SD.zip |
 | **Duet 3 Expansion 1HCL** | Duet3Firmware_EXP1HCL.bin |  |  |  |
 | **Duet 3 Expansion 1XD** | Duet3Firmware_EXP1XD.bin |  |  |  |
 | **Duet 3 Expansion 3HC** | Duet3Firmware_EXP3HC.bin |  |  |  |
 | **Duet 3 Toolboard 1LC** | Duet3Firmware_TOOL1LC.bin |  |  |  |
+| **Duet 3 Roto Toolboard** | Duet3Firmware_TOOL1RR.bin |  |  |  |
+| **INDX Toolboard** | Duet3Firmware_TOOLINDX.bin |  |  |  |
+| **Duet 3 Motor 23CL** | Duet3Firmware_M23CL.bin |  |  |  |
+| **Duet 3 Scanning Z Probe** | Duet3Firmware_SZP.bin |  |  |  |
 | **SAMMY C21** | Duet3Firmware_SAMMYC21.bin |  |  |  |
 | **Duet 2 WiFi/Ethernet** | Duet2CombinedFirmware.bin | Duet2_SDiap32_WiFiEth.bin | DuetWiFiServer.bin | DuetWebControl-SD.zip |
 | **Duet 2 WiFi/Ethernet - SBC** | Duet2Firmware_SBC.bin | | | |
-| **Duet 2 Maestro** | DuetMaestroFirmware.bin | Duet2_SDiap32_Maestro.bin |  | DuetWebControl-SD.zip |
 
 When using a Duet 3 mainboard as an expansion board, the /firmware folder on the SD card in the mainboard-as-expansion-board needs to contain the CAN IAP file. Otherwise it won't be possible to update the expansion board over CAN.
 
@@ -88,17 +94,17 @@ If you are updating from an old version of the firmware, there may be additional
 ### Updating without firmware erase
 
 We generally recommend that firmware updates should be done in incremental steps, especially if you are updating from a very old version. We usually suggest updating in the following order:
-**RRF v1.x** to **RRF v2.05.1** to **RRF v3.0** to **RRF v3.3** to **the latest stable release**.
-You don't need to downgrade your firmware; just update to the next version on from your current version, eg if you are on RRF 3.1.1, update to v3.3, then the latest stable release.
+**RRF v1.x** to **RRF v2.05.1** to **RRF v3.0** to **RRF v3.3** to **the latest stable release that supports your board**.
+You don't need to downgrade your firmware; just update to the next version on from your current version, eg if you are on RRF 3.1.1, update to v3.3, then the latest stable release that supports your board.
 See the tabs below for notes on updating to specific releases.
 
 ### Tabs {.tabset}
 
 #### Updating from RRF 3.3
 
-If you are updating from RRF 3.3 or later, you should be able to update by downloading the Duet2and3Firmware-3.x.zip file (where 3.x is the version number) from the latest stable release. This contains all the firmware and software files for all Duet boards. There’s no need to unzip it. You can download individual files as necessary, too. See the section later about updating individual files. Firmware files will be stored in the '0:/firmware/' directory.
+If you are updating from RRF 3.3 or later, you should be able to update by downloading the firmware zip file from the latest stable release that supports your board. This contains all the firmware and software files for all Duet boards supported by that release. There’s no need to unzip it. You can download individual files as necessary, too. See the section later about updating individual files. Firmware files will be stored in the '0:/firmware/' directory.
 
-Download file Duet2and3Firmware-X.X.zip file from the latest stable release, which is available from [the Duet3D Github repository here](https://github.com/Duet3D/RepRapFirmware/releases/latest). Follow the 'Usual procedure' instructions below to update the firmware.
+For Duet 3, download the Duet3Firmware-X.X.X.zip file (where X.X.X is the version number) from the latest stable release, which is available from [the Duet3D Github repository here](https://github.com/Duet3D/RepRapFirmware/releases/latest). For Duet 2 WiFi and Ethernet, download the Duet2and3Firmware-3.6.x.zip file for the latest 3.6.x release from the [list of releases](https://github.com/Duet3D/RepRapFirmware/releases){target=_blank}. Follow the 'Usual procedure' instructions below to update the firmware.
 
 #### Updating from RRF 3.0 - 3.2.2
 
@@ -106,7 +112,7 @@ If you are updating from an early version of RRF 3.x, before RRF 3.3, we recomme
 * The location where the firmware files are stored was changed. Versions previous to RRF 3.3 stored them in the ‘0:/sys/’ directory, but from version 3.3 they are stored in the ‘0:/firmware/’ directory. When you upload the version 3.3 files in an older RRF version, they will be stored in the /sys directory. Once RRF 3.3 has been installed, subsequent firmware uploads will cause the /firmware directory to be created, and the firmware files will be stored in there.
 * From RRF 3.3, the version number of DWC was aligned with the version number of RRF. It is now easier to check if the versions of DWC and RRF are compatible; they should match. Older versions of the firmware don't work well with newer versions of DWC, and vice versa.
 
-Download file Duet2and3Firmware-3.3.zip from [the Github repository here](https://github.com/Duet3D/RepRapFirmware/releases/tag/3.3). Follow the 'Usual procedure' instructions below to update the firmware. We recommend updating to the latest stable version of RRF next. See the previous tab.
+Download file Duet2and3Firmware-3.3.zip from [the Github repository here](https://github.com/Duet3D/RepRapFirmware/releases/tag/3.3). Follow the 'Usual procedure' instructions below to update the firmware. We recommend updating to the latest stable version of RRF that supports your board next. See the previous tab.
 
 #### Updating from RRF 1.x or 2.x
 
@@ -116,7 +122,7 @@ Download file Duet2and3Firmware-3.3.zip from [the Github repository here](https:
 
 The version 3.01 and later binaries are too large to be installed by the IAP program supported by version 1.x and 2.x firmware. Therefore you cannot upgrade directly from version 1.x or 2.x firmware to 3.01 or later firmware. This is the procedure:
 
-* Make sure you have an 'iap4e.bin' (for Duet 2 WiFi/Ethernet) or 'iap4s.bin' (for Duet 2 Maestro) file in your SD card /sys folder. This is the 'In-App Programmer' that flashes the firmware, and without it the firmware update will fail. See the 'Required files' section above for details where to download this if it is missing.
+* Make sure you have an 'iap4e.bin' file in your SD card /sys folder. This is the 'In-App Programmer' that flashes the firmware, and without it the firmware update will fail. See the 'Required files' section above for details where to download this if it is missing.
 * Download file Duet2and3Firmware-3.0.zip from [the Github repository here](https://github.com/Duet3D/RepRapFirmware/releases/tag/3.0)
 * Follow the 'Usual procedure' instructions below to update the firmware.
 * Send M115 and check the response to confirm that you are running version 3.0 firmware
@@ -127,14 +133,14 @@ If you are updating a Duet 2 WiFi from RRF 1.18.2 or earlier, you will also need
 
 ### Updating with firmware erase
 
-While it is possible to update from older versions of RepRapFirmware by uploading firmware releases via the web interface, you may have to do this multiple times depending on the firmware version. If you're planning on jumping to the latest RRF 3.x version, it may be more convenient to simply erase the firmware and flash the latest version with BOSSA or SAM-BA; see 'Fallback procedure #2' instructions below.
+While it is possible to update from older versions of RepRapFirmware by uploading firmware releases via the web interface, you may have to do this multiple times depending on the firmware version. If you're planning on jumping to the latest RRF 3.x version that supports your board, it may be more convenient to simply erase the firmware and flash that version with BOSSA or SAM-BA; see 'Fallback procedure #2' instructions below.
 
 ## File locations on the Duet SD card
 
 * With all firmware versions up to RRF v3.2.2, all firmware update files are stored in the ‘0:/sys/’ directory. 
 * From RRF v3.3, to avoid too many files in this folder, all firmware update files are stored in ‘0:/firmware/’ directory. 
 
-This means if you have upgraded from, for example, RRF v3.2.2 to RRF v3.3beta1 (the firmware, IAP and DWC files will be put in the ‘sys’ directory), then update to RRF v3.3beta2 by just uploading the firmware binary (which it will put in the ‘firmware’ directory), you’ll get a message that the IAP file is missing, because it expects to find it in ‘firmware’. Upload the IAP file from the v3.2.2 release, and it should put it in the ‘firmware’ folder.
+This means if you have upgraded from, for example, RRF v3.2.2 to RRF v3.3 (the firmware, IAP and DWC files will be put in the ‘sys’ directory), then update to RRF v3.4 by just uploading the firmware binary (which it will put in the ‘firmware’ directory), you’ll get a message that the IAP file is missing, because it expects to find it in ‘firmware’. Upload the IAP file from the v3.2.2 release, and it should put it in the ‘firmware’ folder.
 
 Should you need to recreate the SD card see the [SD card page](https://docs.duet3d.com/User_manual/RepRapFirmware/SD_card) for a full description of the structure and contents, .
 
@@ -143,8 +149,8 @@ Should you need to recreate the SD card see the [SD card page](https://docs.duet
 > **For updating the firmware on a Duet board in SBC mode, see [SBC setup for Duet](/User_manual/Machine_configuration/SBC_setup).**
 The instructions below are for updating the firmware on Duet boards, in standalone mode. Using them to update a Duet board using a Single Board Computer (eg Raspberry Pi) may leave your board in an unresponsive state. 
 {.is-warning}
-1. Choose which version of RRF you want to use to update your Duet. Download the firmware zip bundle (named Duet2and3Firmware-X.X.zip, where X.X is the firmware version number), or individual binary files, from the [Duet3D Github repository](https://github.com/Duet3D/RepRapFirmware/releases).
-For the latest stable release, use [https://github.com/Duet3D/RepRapFirmware/releases/latest](https://github.com/Duet3D/RepRapFirmware/releases/latest)
+1. Choose which version of RRF you want to use to update your Duet. Download the firmware zip bundle (named Duet3Firmware-X.X.X.zip for RRF 3.7 and later, or Duet2and3Firmware-X.X.X.zip for RRF 3.6 and earlier, where X.X.X is the firmware version number), or individual binary files, from the [Duet3D Github repository](https://github.com/Duet3D/RepRapFirmware/releases).
+For Duet 3, the latest stable release is at [https://github.com/Duet3D/RepRapFirmware/releases/latest](https://github.com/Duet3D/RepRapFirmware/releases/latest). For Duet 2 WiFi and Ethernet, use the latest 3.6.x release from the [list of releases](https://github.com/Duet3D/RepRapFirmware/releases){target=_blank}.
 1. Connect to DuetWebControl.
 1. In DWC, go to the System page and click the "Upload System Files" button.  
 1. Browse to the new firmware zip file or individual firmware binary file you have downloaded.
@@ -159,10 +165,10 @@ If you are unable to connect to your Duet from a browser, but you can connect to
 **Use caution when connecting your Duet to a PC via USB while VIN is still connected as this may lead to a ground loop situation. When connecting USB, and VIN power is not required, disconnect the PSU that supplies VIN power from the mains.** See here for more details: [USB ground loops](/User_manual/Overview/USB_ground_loops)
 
 1. Take the on-board SD card out and put it in a computer
-1. Delete any existing firmware files in /sys
-1. Copy the new firmware binary file to the **/firmware** (if RRF 3.3beta1 or later is installed) or **/sys** folder (for earlier firmware versions)
-1. Also copy the relevant IAP file (see Required Files, above) into **/sys**
-1. If your board is a Duet WiFi, also copy the new DuetWiFiServer.bin file into /sys
+1. Delete any existing firmware files in **/firmware** (if RRF 3.3 or later is installed) or **/sys** (for earlier firmware versions)
+1. Copy the new firmware binary file to the **/firmware** (if RRF 3.3 or later is installed) or **/sys** folder (for earlier firmware versions)
+1. Also copy the relevant IAP file (see Required Files, above) into **/firmware** (or **/sys** for earlier firmware versions)
+1. If your board is a Duet WiFi, also copy the new WiFi firmware file for your board (see 'Updating WiFi firmware' below) into **/firmware** (or **/sys** for earlier firmware versions)
 1. Eject/safely remove the SD card from the PC
 1. Replace the on-board SD card in the Duet 2 WiFi
 1. Restart the Duet 2 WiFi and connect with Pronterface or YAT
@@ -186,7 +192,7 @@ Before proceeding, connect the Duet to your PC using a USB cable and check wheth
 * Try a different USB cable
 * Try a different USB port
 
-If you get the **Duet 3D printer electronics** port to appear, then firmware is already running on the Duet and you should use fallback procedure #1 or #2 instead. If you get **Bossa Port**, read on.
+If you get the **Duet 3D printer electronics** port to appear, then firmware is already running on the Duet and you should use fallback procedure #1 instead. If you get **Bossa Port**, read on.
 
 ## Duet 3 Mini 5+ WiFi/Ethernet
 
@@ -327,14 +333,13 @@ This method should also work with most Linux distros (eg Ubuntu, Debian), Raspbe
   git clone https://github.com/Duet3D/BOSSA
   cd BOSSA
   make
-  CD bin
+  cd bin
   ```
-* Download the Duet mainboard firmware binary from [https://github.com/Duet3D/RepRapFirmware/releases/latest/](https://github.com/Duet3D/RepRapFirmware/releases/latest/), or get the firmware binary you need individually with one of these commands. Files will be saved to the folder you are currently in, ie `~/BOSSA/bin/`:
+* Download the Duet mainboard firmware binary from [https://github.com/Duet3D/RepRapFirmware/releases](https://github.com/Duet3D/RepRapFirmware/releases), or get the firmware binary you need individually with one of these commands. For Duet 2 WiFi and Ethernet, replace 3.6.4 in the command with the latest 3.6.x version number. Files will be saved to the folder you are currently in, ie `~/BOSSA/bin/`:
   ```
   wget https://github.com/Duet3D/RepRapFirmware/releases/latest/download/Duet3Firmware_MB6HC.bin
   wget https://github.com/Duet3D/RepRapFirmware/releases/latest/download/Duet3Firmware_MB6XD.bin
-  wget https://github.com/Duet3D/RepRapFirmware/releases/latest/download/Duet2CombinedFirmware.bin
-  wget https://github.com/Duet3D/RepRapFirmware/releases/latest/download/DuetMaestroFirmware.bin
+  wget https://github.com/Duet3D/RepRapFirmware/releases/download/3.6.4/Duet2CombinedFirmware.bin
   ```
 * Launch the GUI version of Bossa from within the ~/BOSSA/bin/ folder with:
   ```
@@ -358,12 +363,11 @@ This method should also work with most Linux distros (eg Ubuntu, Debian), Raspbe
 
 ### SAM-BA
 
-SAM-BA is available for Windows and Linux. Only Duet 2 WiFi/Ethernet/Maestro flashing is supported. See 'Bossa' tab for flashing Duet 3 MB6HC/6XD.
+SAM-BA is available for Windows and Linux. Only Duet 2 WiFi/Ethernet flashing is supported. See 'Bossa' tab for flashing Duet 3 MB6HC/6XD.
 
 * Download and install SAM-BA version 2.17 from [Microchip](http://www.microchip.com/en-us/development-tool/SAM-BA-IN-SYSTEM-PROGRAMMER)
 * Load SAM-BA. It usually detects the correct COM port automatically.
   * For Duet 2 WiFi/Ethernet, select **at91sam4e8-ek**. 
-  * For Duet 2 Maestro, select **at91sam4s8-ek**. 
   
 * Press **Connect**. A connection error will be reported if the wrong board is selected.
 
@@ -386,12 +390,23 @@ SAM-BA is available for Windows and Linux. Only Duet 2 WiFi/Ethernet/Maestro fla
 
 ## Updating WiFi firmware
 
-**Note**, this applies to Duet 2 WiFi and Duet 3 Mini 5+ WiFi only.
+**Note**, this applies to Duet 2 WiFi, Duet 3 Mini 5+ WiFi and Duet 3 Mainboard 6HC with the optional WiFi module only.
+
+There are two WiFi firmware files. The file you need depends on the type of WiFi module on the board:
+
+| **Board** | **WiFi module** | **WiFi firmware file** |
+|---|---|---|
+| **Duet 2 WiFi** | ESP8266 | DuetWiFiServer.bin |
+| **Duet 3 Mini 5+ WiFi before v1.04** | ESP8266 | DuetWiFiServer.bin |
+| **Duet 3 Mini 5+ WiFi v1.04 and later** | ESP32-S3 | DuetWiFiModule_32S3.bin |
+| **Duet 3 Mainboard 6HC with optional WiFi module** | ESP32-S3 | DuetWiFiModule_32S3.bin |
+
+The two files are not interchangeable. The `M997 S1` command uses the correct file name for your board, but the file must be on the SD card.
 
 * Check the current version of the WiFi firmware by sending M122, and checking the WiFi section at the end for the WiFi firmware version.
-* Upload the new DuetWiFiServer.bin file to the /sys directory (RRF 3.2) or /firmware directory (RRF3.2.2 or later) on the on-board SD card, by either:
+* Upload the new WiFi firmware file for your board (see the table above) to the /firmware directory (RRF 3.3 or later) or /sys directory (RRF 3.2.2 or earlier) on the on-board SD card, by either:
   * If WiFi is working, via the System page (click the "Upload System Files" button) of DuetWebControl
-  * or by temporarily moving the on-board SD card to a PC. If you copy it directly to the SD card on a PC, you must remove the version number from the filename so that its name on the SD card is exactly DuetWiFiServer.bin. If you upload it through the Settings page of DuetWebControl, the renaming will be done automatically.
+  * or by temporarily moving the on-board SD card to a PC. If you copy it directly to the SD card on a PC, you must remove the version number from the filename so that its name on the SD card is exactly as shown in the table above. If you upload it through the Settings page of DuetWebControl, the renaming will be done automatically.
 * If DWC doesn’t ask if you want to install it, send command M997 S1 to install the new firmware. If you send this command from YAT or PanelDue, the update status will be reported.
 * If you sent the M997 S1 command via the web interface, it will lose the connection and you should allow a minute or so for the firmware installation to complete before you press the Connect button.
 
